@@ -1,0 +1,68 @@
+
+a:link    { color: goldenrod; }
+a:visited { color: goldenrod; }
+a:hover   { color: red; }
+a:active  { color: green; }
+
+#link1 {
+    display: block;
+    text-align: center;
+    padding: 20px;
+    background-color: #90ee90;
+}
+
+#link2 {
+    display: block;
+    text-align: center;
+    padding: 20px;
+    background-color: #555555;
+}
+
+#link3 {
+    display: block;
+    text-align: center;
+    padding: 20px;
+    background-color: #000000;
+}
+
+#formatting-title {
+    color: #2d6a2d;
+    background-color: #f5f5dc;
+    padding: 10px;
+    font-style: italic;
+}
+
+#listing-title {
+    color: white;
+    background-color: #5f9ea0;
+    padding: 10px;
+    font-style: italic;
+}
+
+#table1, #table2 {
+    border-collapse: collapse;
+    margin: auto;
+    text-align: center;
+}
+
+#table1 th, #table1 td,
+#table2 th, #table2 td {
+    border: 1px solid black;
+    padding: 5px;
+}
+
+#camel-title {
+    text-align: center;
+    font-weight: bold;
+}
+
+
+#table1 caption {
+    text-align: center;
+    font-weight: bold;
+}
+
+#table2 caption {
+    text-align: center;
+    font-weight: normal;
+}
