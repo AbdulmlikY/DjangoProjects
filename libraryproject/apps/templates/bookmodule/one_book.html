@@ -1,0 +1,29 @@
+<!DOCTYPE html> 
+{% load static %} <!-- load static --> 
+<html lang="en"> 
+  
+<head> 
+  <title>Show one Book</title> 
+  <meta name="keywords" content="Books, recent, Learning, library"> 
+  <meta name="description" content="Books website"> 
+  <meta name="author" content="author name"> 
+  <link rel="icon" href="qu-icon.png"> 
+  <link rel="stylesheet" href="style.css"> <!-- include css file --> 
+  <meta charset="UTF-8"> 
+</head> 
+<body> 
+  
+<a href="{% url 'books.index' %}">Go Back</a> 
+  
+
+<h1>Details of Book1</h1> 
+<h2>شرح رياض الصالحين </h2> 
+<h2>Author: الشيخ العلامة محمد ابن عثيمين رحمه الله</h2> 
+<p><strong>هو شرح على كتاب رياض الصالحين للإمام النووي (ت ٦٧٦هـ)، وهو كتاب واسع الانتشار نافع للقلوب والجوارح، واحتوى الشرح على تعليقات قيّمة في التزكية والتربية والعقيدة والفقه وغيرها.
+
+صدر الكتاب في ستة أجزاء عن دار الوطن للنشر بالرياض. ويُعدّ من أبرز شروح هذا الكتاب وأوسعها نفعًا، لما اشتُهر به الشيخ رحمه الله من وضوح العبارة وعمق الفهم وربط الأحاديث بالواقع المعاصر.</p> 
+  
+<img src="book1.jpg" alt="Book1 img desc" width="200" height="200"> 
+  
+</body> 
+</html>

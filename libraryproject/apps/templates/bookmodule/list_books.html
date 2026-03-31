@@ -1,0 +1,40 @@
+<!DOCTYPE html> 
+ {% load static %} <!-- load static --> 
+<html lang="en"> 
+ 
+<head> 
+  <title>List of Books</title> 
+  <meta name="keywords" content="Books, recent, Learning, library"> 
+  <meta name="description" content="Books website"> 
+  <meta name="author" content="author name"> 
+  <link rel="icon" href="{% static 'qu-icon.png' %}">
+  
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+  <meta charset="UTF-8"> 
+
+   
+</head> 
+<body> 
+  
+    <div class="topnav">  
+      <a class="active" href="{% url 'books.index' %}">Home</a> <!-- URL template tag --> 
+      <a href="{% url 'books.list_books' %}">List Books</a> <!-- URL template tag --> 
+      <a href="{% url 'books.aboutus' %}">About</a> <!-- URL template tag --> 
+    </div> 
+   
+  
+    <h1>List of Books</h1> 
+    <a href="one_book.html"><h2>شرح كتاب رياض الصالحين للشيخ العلامة ابن عثيمين رحمه الله</h2></a> 
+    <a href="one_book.html"><img src="{% static 'book1.jpg' %}" alt="Book1 img desc" width="200" 
+height="200"></a> 
+    <hr> 
+  
+    <h2>2) زاد المعاد في هدي خير العباد</h2> 
+ <img src="{% static 'book2.jpg' %}" alt="Book2 img desc" width="200" height="200"> 
+    <hr> 
+  
+    <h2>3) تيسير الكريم الرحمن في تفسير كلام المنان</h2> 
+    <img src="{% static 'book3.jpg' %}" alt="Book3 img desc" width="200" height="200"> 
+    <hr> 
+  
+</body> 
