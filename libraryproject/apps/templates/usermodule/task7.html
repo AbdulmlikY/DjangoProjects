@@ -1,0 +1,50 @@
+{% extends "layouts/base.html" %}
+{% block title %} Students per City {% endblock title %}
+
+{% block stylesheets %}
+<style>
+    .cities-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        padding: 20px 0;
+    }
+    .city-card {
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        transition: border-color 0.2s;
+    }
+    .city-card:hover { border-color: #17a2b8; }
+    .city-name { font-size: 16px; font-weight: 600; margin: 0 0 8px; }
+    .city-count { font-size: 32px; font-weight: 700; color: #17a2b8; margin: 0; }
+    .city-label { font-size: 12px; color: #999; margin: 4px 0 0; }
+</style>
+{% endblock stylesheets %}
+
+{% block content %}
+<h1>Students per City</h1>
+<div class="cities-grid">
+    {% for city in cities %}
+    <div class="city-card">
+        <p class="city-name">{{ city.city }}</p>
+        <p class="city-count">{{ city.student_count }}</p>
+        <p class="city-label">students</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock content %}
+
+
+{# OLD VERSION - without design #}
+{# {% extends "layouts/base.html" %} #}
+{# {% block title %} Students per City {% endblock title %} #}
+{# {% block content %} #}
+{# <h1>Students per City</h1> #}
+{# {% for city in cities %} #}
+{#     <p><b>{{ city.city }}:</b> {{ city.student_count }} students</p> #}
+{#     <hr> #}
+{# {% endfor %} #}
+{# {% endblock content %} #}

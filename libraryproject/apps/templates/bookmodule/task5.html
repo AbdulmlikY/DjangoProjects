@@ -1,0 +1,67 @@
+{# {% extends "layouts/base.html" %} #}
+{# {% block title %} Book Stats {% endblock title %} #}
+{# {% block content %} #}
+{# <h1>Book Statistics</h1> #}
+{# <p><b>Total Books:</b> {{ data.total_books }}</p> #}
+{# <p><b>Total Price:</b> {{ data.total_price }}</p> #}
+{# <p><b>Average Price:</b> {{ data.avg_price|floatformat:2 }}</p> #}
+{# <p><b>Max Price:</b> {{ data.max_price }}</p> #}
+{# <p><b>Min Price:</b> {{ data.min_price }}</p> #}
+{# {% endblock content %} #}
+
+{% extends "layouts/base.html" %}
+{% block title %} Book Stats {% endblock title %}
+
+{% block stylesheets %}
+<style>
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px;
+        padding: 20px 0;
+    }
+    .stat-card {
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+    }
+    .stat-label {
+        font-size: 13px;
+        color: #999;
+        margin-bottom: 8px;
+    }
+    .stat-value {
+        font-size: 28px;
+        font-weight: 700;
+        color: #17a2b8;
+    }
+</style>
+{% endblock stylesheets %}
+
+{% block content %}
+<h1>Book Statistics</h1>
+<div class="stats-grid">
+    <div class="stat-card">
+        <p class="stat-label">Total Books</p>
+        <p class="stat-value">{{ data.total_books }}</p>
+    </div>
+    <div class="stat-card">
+        <p class="stat-label">Total Price</p>
+        <p class="stat-value">${{ data.total_price|floatformat:2 }}</p>
+    </div>
+    <div class="stat-card">
+        <p class="stat-label">Average Price</p>
+        <p class="stat-value">${{ data.avg_price|floatformat:2 }}</p>
+    </div>
+    <div class="stat-card">
+        <p class="stat-label">Max Price</p>
+        <p class="stat-value">${{ data.max_price }}</p>
+    </div>
+    <div class="stat-card">
+        <p class="stat-label">Min Price</p>
+        <p class="stat-value">${{ data.min_price }}</p>
+    </div>
+</div>
+{% endblock content %}
