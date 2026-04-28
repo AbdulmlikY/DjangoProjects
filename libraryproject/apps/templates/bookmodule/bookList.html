@@ -2,15 +2,66 @@
 
 {% block title %} Book List {% endblock title %}
 
+{% block stylesheets %}
+<style>
+    .books-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+        padding: 20px 0;
+    }
+    .book-card {
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 12px;
+        padding: 20px;
+        transition: border-color 0.2s;
+    }
+    .book-card:hover { border-color: #17a2b8; }
+    .book-badge {
+        display: inline-block;
+        font-size: 11px;
+        padding: 3px 10px;
+        border-radius: 6px;
+        background: #e8f4f8;
+        color: #17a2b8;
+        margin-bottom: 12px;
+    }
+    .book-title { font-size: 16px; font-weight: 600; margin: 0 0 6px; }
+    .book-author { font-size: 13px; color: #666; margin: 0 0 12px; }
+    .book-meta {
+        display: flex;
+        gap: 16px;
+        border-top: 1px solid #f0f0f0;
+        padding-top: 12px;
+    }
+    .meta-item { display: flex; flex-direction: column; gap: 2px; }
+    .meta-label { font-size: 11px; color: #999; }
+    .meta-value { font-size: 13px; font-weight: 600; }
+</style>
+{% endblock stylesheets %}
+
 {% block content %}
 <h1>Search Results</h1>
-<ul>
-    {% for book in books %}
-    <li>
-        <strong>{{ book.title }}</strong> - {{ book.author }}
-    </li>
+<div class="books-grid">
+    {% for obj in books %}
+    <div class="book-card">
+        <span class="book-badge">ID: {{obj.id}}</span>
+        <p class="book-title">{{obj.title}}</p>
+        <p class="book-author">{{obj.author}}</p>
+        <div class="book-meta">
+            <div class="meta-item">
+                <span class="meta-label">Edition</span>
+                <span class="meta-value">{{obj.edition}}</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Price</span>
+                <span class="meta-value">${{obj.price}}</span>
+            </div>
+        </div>
+    </div>
     {% empty %}
-    <li>No books found.</li>
+    <p>No books found.</p>
     {% endfor %}
-</ul>
+</div>
 {% endblock content %}
