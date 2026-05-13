@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>Task 5</title></head>
+<body>
+    <h2>Publishers - Highly Rated Books (rating ≥ 4)</h2>
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Publisher</th>
+            <th>High Rated Books Count</th>
+        </tr>
+        {% for p in publishers %}
+        <tr>
+            <td>{{ p.name }}</td>
+            <td>{{ p.high_rated_count }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

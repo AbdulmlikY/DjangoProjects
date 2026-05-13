@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>Task 3</title></head>
+<body>
+    <h2>Oldest Book per Publisher</h2>
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Publisher</th>
+            <th>Oldest Publication Date</th>
+        </tr>
+        {% for p in publishers %}
+        <tr>
+            <td>{{ p.name }}</td>
+            <td>{{ p.oldest_pubdate }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>Task 4</title></head>
+<body>
+    <h2>Price Statistics per Publisher</h2>
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Publisher</th>
+            <th>Avg Price</th>
+            <th>Min Price</th>
+            <th>Max Price</th>
+        </tr>
+        {% for p in publishers %}
+        <tr>
+            <td>{{ p.name }}</td>
+            <td>{{ p.avg_price|floatformat:2 }}</td>
+            <td>{{ p.min_price }}</td>
+            <td>{{ p.max_price }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
