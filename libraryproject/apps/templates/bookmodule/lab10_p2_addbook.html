@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Add Book</title></head>
+<body>
+    <h2>Add New Book (Part 2)</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add Book</button>
+        <a href="/books/lab9_part2/listbooks">Cancel</a>
+    </form>
+</body>
+</html>
