@@ -1,11 +1,7 @@
 from django.shortcuts import render
-from .models import Book 
-# Create your views here.
-from django.http import HttpResponse 
-from django.db.models import Q, Count, Sum, Avg, Max, Min
-
-from .models import Book, Publisher, Author
+from django.http import HttpResponse
 from django.db.models import Q, Count, Sum, Avg, Max, Min, ExpressionWrapper, FloatField, F
+from .models import Book, Publisher, Author, LibraryBook
 
 def index(request): 
     return render(request, "bookmodule/index.html") 
@@ -87,9 +83,11 @@ def lab8_task5(request):
     )
     return render(request, 'bookmodule/task5.html', {'data': data})
 
+
+# Lab 9 views - using LibraryBook instead of Book
 def lab9_task1(request):
-    total = Book.objects.aggregate(total=Sum('quantity'))['total'] or 1
-    books = Book.objects.annotate(
+    total = LibraryBook.objects.aggregate(total=Sum('quantity'))['total'] or 1
+    books = LibraryBook.objects.annotate(
         percentage=ExpressionWrapper(
             F('quantity') * 100.0 / total,
             output_field=FloatField()
@@ -99,35 +97,35 @@ def lab9_task1(request):
 
 def lab9_task2(request):
     publishers = Publisher.objects.annotate(
-        total_stock=Sum('book__quantity')
+        total_stock=Sum('librarybook__quantity')
     )
     return render(request, 'bookmodule/lab9_task2.html', {'publishers': publishers})
 
 def lab9_task3(request):
     publishers = Publisher.objects.annotate(
-        oldest_pubdate=Min('book__pubdate')
+        oldest_pubdate=Min('librarybook__pubdate')
     )
     return render(request, 'bookmodule/lab9_task3.html', {'publishers': publishers})
 
 def lab9_task4(request):
     publishers = Publisher.objects.annotate(
-        avg_price=Avg('book__price'),
-        min_price=Min('book__price'),
-        max_price=Max('book__price')
+        avg_price=Avg('librarybook__price'),
+        min_price=Min('librarybook__price'),
+        max_price=Max('librarybook__price')
     )
     return render(request, 'bookmodule/lab9_task4.html', {'publishers': publishers})
 
 def lab9_task5(request):
     publishers = Publisher.objects.annotate(
-        high_rated_count=Count('book', filter=Q(book__rating__gte=4))
+        high_rated_count=Count('librarybook', filter=Q(librarybook__rating__gte=4))
     )
     return render(request, 'bookmodule/lab9_task5.html', {'publishers': publishers})
 
 def lab9_task6(request):
     publishers = Publisher.objects.annotate(
         book_count=Count(
-            'book',
-            filter=Q(book__price__gt=50) & Q(book__quantity__lt=5) & Q(book__quantity__gte=1)
+            'librarybook',
+            filter=Q(librarybook__price__gt=50) & Q(librarybook__quantity__lt=5) & Q(librarybook__quantity__gte=1)
         )
     )
     return render(request, 'bookmodule/lab9_task6.html', {'publishers': publishers})

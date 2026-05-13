@@ -11,7 +11,7 @@
         {% for p in publishers %}
         <tr>
             <td>{{ p.name }}</td>
-            <td>{{ p.oldest_pubdate }}</td>
+            <td>{{ p.oldest_pubdate|date:"Y-m-d" }}</td>
         </tr>
         {% endfor %}
     </table>
